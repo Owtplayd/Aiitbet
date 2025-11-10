@@ -1,8 +1,8 @@
-# BuddyBook: The Social BetBook for Friends
+# AiitBet: The Social BetBook for Friends
 
 ## 🚀 Overview
 
-**BuddyBook** is a private, invite-only web application designed for friend groups to create and bet on everyday activities and inside jokes. It's a social leaderboard powered by an in-game "fun" currency.
+**AiitBet** is a private, invite-only web application designed for friend groups to create and bet on everyday activities and inside jokes. It's a social leaderboard powered by an in-game "fun" currency.
 
 The goal is to create a platform that is **minimalistic, visually "bubbly," and modern** (inspired by the clean UI of sites like Stake, but with a friendlier, simpler feel). Users can propose "markets" (bets), and other members of the group can place wagers on the outcomes.
 
