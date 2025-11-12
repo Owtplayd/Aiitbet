@@ -1,21 +1,49 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation'; // Import the router
+import { supabase } from '@/lib/supabaseClient'; // Import your client
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const router = useRouter(); // Initialize the router
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Supabase sign-in logic will go here
-    alert('Sign-in logic not implemented yet.');
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password,
+      });
+
+      if (error) throw error;
+
+      alert('Signed in successfully!');
+      router.push('/'); // Redirect to the homepage
+      router.refresh(); // Force a refresh to update layout (e.g., show user's name)
+    } catch (error: any) {
+      alert(error.message);
+    }
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Supabase sign-up logic will go here
-    alert('Sign-up logic not implemented yet.');
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+      });
+
+      if (error) throw error;
+
+      // By default, Supabase sends a confirmation email.
+      alert('Sign up successful! Please check your email to verify.');
+      // You can redirect them home or keep them here
+      // router.push('/');
+    } catch (error: any) {
+      alert(error.message);
+    }
   };
 
   return (
@@ -60,13 +88,18 @@ export default function LoginPage() {
             />
           </div>
           <div className="flex flex-col space-y-3">
+            {/* FIX: Changed type to "button" and am using onClick.
+              This prevents the formAction error.
+            */}
             <button
+              type="button"
               onClick={handleSignIn}
               className="w-full rounded-full bg-blue-500 p-3 text-white transition hover:bg-blue-600"
             >
               Sign In
             </button>
             <button
+              type="button"
               onClick={handleSignUp}
               className="w-full rounded-full bg-gray-600 p-3 text-white transition hover:bg-gray-700"
             >
